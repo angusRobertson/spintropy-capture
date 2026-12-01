@@ -1,0 +1,189 @@
+# shellcheck shell=bash
+# ===========================================================================
+#  THE ONE FILE YOU EDIT ON A DEVICE.
+# ===========================================================================
+#
+#   cp scripts/host.conf.example scripts/host.conf
+#   $EDITOR scripts/host.conf
+#
+# What a HOST TYPE needs -- its modules, its MATLAB, its scheduler's
+# partitions, where a job's scratch goes -- is in a tracked profile,
+# scripts/hosts/<profile>.sh, which travels with the folder. cosmos.sh, a
+# SLURM cluster, is the worked example. The profile is detected, or chosen
+# below (HOST_PROFILE), and named in every banner. host.conf is for what is
+# particular to ONE DEVICE or to one user of it -- on a SLURM host the account
+# to bill, which no profile carries -- and for overriding the profile. It is
+# sourced by scripts/lib/host_profile.sh before the profile, so every script
+# reads the same description.
+#
+# The precedence, highest first:
+#
+#     environment variable  >  this file  >  scripts/hosts/<profile>.sh  >  derived default
+#
+# WHY A SEPARATE FILE AND NOT AN EDIT TO A SCRIPT. `scripts/host.conf` is in
+# .gitignore, so what is true of one machine, or one user's account, never
+# lands in a commit, and no tracked script is edited to fit one machine.
+#
+# EVERY SETTING IS OPTIONAL BUT ONE. On a SLURM host the account has to come
+# from here, from the environment or from the command line (HOST_SLURM_ACCOUNT
+# below). Left blank, each of the others is taken from the profile or derived
+# from the machine. Set only what the derivation gets wrong.
+#
+# THE `${VAR:-...}` FORM IS LOAD-BEARING -- keep it. It is what makes the
+# precedence above hold, so `MATLAB=/other/bin/matlab bash scripts/...` still
+# works for a one-off without editing anything. Written as a bare
+# `MATLAB=/usr/local/bin/matlab` this file would instead override the command
+# line, which is the wrong way round.
+#
+# A SETTING MARKED [whole-node] matters only to a runner that packs many
+# examples onto one node at once and has to size that batch. No such runner is
+# part of this harness: its one-off sweep gives each example a job of its own,
+# sized per example. The settings are kept so that a site with such a runner
+# describes its machines in this one file.
+
+
+# ---------------------------------------------------------------- profile ---
+
+# Which scripts/hosts/<profile>.sh to use. There are two configurations:
+#
+#   HPC          a SLURM cluster. On COSMOS the profile is detected, by the
+#                SLURM ClusterName: leave this blank. On another cluster, copy
+#                scripts/hosts/cosmos.sh to scripts/hosts/<name>.sh, edit the
+#                copy, and name it here: HOST_PROFILE="${HOST_PROFILE:-<name>}".
+#   workstation  one box with no scheduler. Name it here; it is never detected:
+#
+#                    HOST_PROFILE="${HOST_PROFILE:-workstation}"
+#
+# Blank -> detected: cosmos, or whatever a detector the site added finds
+# (scripts/lib/host_profile.sh). `none` -> no profile.
+HOST_PROFILE="${HOST_PROFILE:-}"
+
+
+# ------------------------------------------------------------------ SLURM ---
+
+# The account scripts/submit/slurm/submit.sh bills (sbatch --account) when its
+# command line names none. No profile carries one: an account is a user's, not
+# a cluster's. Write yours in place of the placeholder:
+#
+#   HOST_SLURM_ACCOUNT="${HOST_SLURM_ACCOUNT:-your-account}"
+#
+# With none here, none in the environment and none on the command line,
+# submit.sh refuses to submit. The profile's partitions
+# (HOST_SLURM_CPU_PARTITION, HOST_SLURM_GPU_PARTITION) can be overridden here
+# in the same form.
+HOST_SLURM_ACCOUNT="${HOST_SLURM_ACCOUNT:-}"
+
+
+# --------------------------------------------------------------- identity ---
+
+# What to call this box in what the runners print, and in anything a runner
+# labels by host. Blank -> the profile's label, or `hostname -s`. On a cluster
+# it must be the cluster's name: every job lands on a different node.
+HOST_LABEL="${HOST_LABEL:-}"
+
+# [whole-node] The box whose measurements OWN
+# Validation/spintropy_runtimes.tsv and Validation/matlab_runtimes.tsv. On any
+# OTHER box, a whole-node sweep writes its measurements to a host-scoped table
+# and leaves the two tracked tables untouched.
+#
+# This is not tidiness. `measured_tier` is derived from `cpu_s`, the frozen
+# stage lists are derived from `measured_tier`, and cpu_s scales with the
+# CPU -- so merging a slower box's rows into the shared table silently
+# re-tiers examples for EVERY box, including this one. The tables carry a
+# date but no host column, so there would be no way to tell afterwards.
+#
+# Blank -> cosmos. Leave it unless you are deliberately moving where the
+# truth lives.
+PRIMARY_HOST="${PRIMARY_HOST:-}"
+
+
+# ------------------------------------------------------------------ MATLAB ---
+
+# The MATLAB binary, or a MATLAB root directory (as Lmod's matlab modules set
+# it), whose bin/matlab is then used.
+#
+#   blank    the profile's, else probe: /usr/local/bin/matlab, then PATH
+#   none     this box has no MATLAB, and nothing probes for one. A run that
+#            needs MATLAB says so and stops.
+#   /path    use exactly this
+#
+# COSMOS's profile: /sw/pkg/matlab/R2025b/bin/matlab, run through the R2025b
+# release shim.
+MATLAB="${MATLAB:-}"
+
+
+# ------------------------------------------------------------- the machine ---
+#
+# [whole-node] Both blank on any normal Linux box: total RAM comes from
+# /proc/meminfo and the core count from the process's CPU mask and `nproc`.
+# Set them to LIE DOWNWARD -- to hold a batch to a slice of a box you are
+# sharing with something the guards cannot see, such as another user's job or
+# a container limit that /proc/meminfo does not reflect. Lying upward removes
+# the protection and is never correct.
+TOTAL_GB="${TOTAL_GB:-}"
+NCORES="${NCORES:-}"
+
+# [whole-node] Cores left free for everyone else. Blank -> 4, or 1 on a box
+# with 4 cores or fewer, where reserving 4 would leave nothing to run on. A
+# batch that holds its node whole needs only 1.
+RESERVE_CORES="${RESERVE_CORES:-}"
+
+# [whole-node] Share of total RAM the whole batch may project. Blank -> 0.60.
+# A batch that holds its node whole can take more: COSMOS's whole-node runs
+# take 0.75. This is the deliberate lever for handing a sequential run more of
+# the box. "Total" is the smaller of the machine and any cgroup limit above
+# the batch: a SLURM job's allocation, an HTCondor slot.
+MEM_FRACTION="${MEM_FRACTION:-}"
+
+# [whole-node] Abort the run if system MemAvailable falls below this many GB.
+#
+# Blank -> derived as 16% of total RAM, clamped to [2, 40] GB, so that the
+# floor scales with the box. The preflight refuses to start when
+# total - projected < floor, so a fixed floor sized for a large box would
+# refuse every smaller one before a single example ran.
+WATCHDOG_FLOOR_GB="${WATCHDOG_FLOOR_GB:-}"
+
+
+# ---------------------------------------------------- per-example ceilings ---
+#
+# [whole-node] CALIBRATIONS, NOT TUNING KNOBS. These are what one example
+# actually takes, measured; lowering one to get a bigger worker count past the
+# preflight changes nothing about what the examples then do, and the failure
+# it buys is an OOM part-way through a night rather than a refusal at the
+# start.
+#
+# They are here because a different MATLAB release or a different BLAS can
+# genuinely move the floor. Move them on MEASUREMENT -- peak memory is field 6
+# of every ledger row, and peak process count is field 8.
+#
+# Blank -> 4 GB per Python example, 8 GB per MATLAB example (measured floors
+# of 69 MB and 1366 MB respectively).
+PY_GB_PER_EXAMPLE="${PY_GB_PER_EXAMPLE:-}"
+ML_GB_PER_EXAMPLE="${ML_GB_PER_EXAMPLE:-}"
+
+
+# ----------------------------------------------------------- where it runs ---
+
+# [whole-node] The sweep's ledger directory, which holds days of compute and
+# is kept. Blank -> <WEEKEND_RUNDIR_STEM>, or a directory named after
+# <HOST_LABEL>, with -gpu appended for the GPU variant.
+#
+# Every RUNDIR records the host and variant that made it (RUNDIR.conf), and a
+# sweep refuses one another host or the other variant made: two boxes'
+# results.txt files in one directory would read as one stage's progress.
+RUNDIR="${RUNDIR:-}"
+WEEKEND_RUNDIR_STEM="${WEEKEND_RUNDIR_STEM:-}"
+
+
+# ---------------------------------------------------------- containment ---
+
+# [whole-node] What holds ONE example. Blank -> probed: `srun` inside a SLURM
+# job, `scope` where systemd user scopes work, `plain` otherwise. Naming one
+# this box cannot provide is refused, not quietly degraded. The one-off sweep's
+# job script sets `srun` itself, whatever is written here.
+GUARDS_BACKEND="${GUARDS_BACKEND:-}"
+
+# Where a run's throwaway files go: generated worker scripts, per-example
+# handoff files, computed lists. Blank -> tmp/. COSMOS's profile uses the
+# job's node-local $NAISS_TMP inside a job.
+GUARDS_SCRATCH_ROOT="${GUARDS_SCRATCH_ROOT:-}"

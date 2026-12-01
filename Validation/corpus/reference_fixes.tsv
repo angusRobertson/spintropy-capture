@@ -1,0 +1,144 @@
+# Validation/corpus/reference_fixes.tsv -- the MATLAB reference, as a pin and an overlay.
+#
+# MATLAB Spinach is its author's code, and this harness does not include it. The
+# published tables were captured with Spinach at commit 7c245c3a of a local
+# branch: upstream's commit b4d1b550 of 2026-09-27, the pin, with six of
+# upstream's later fixes of its own bugs and one commit of the capture's own on
+# top. That branch is not public. The 35 files it changed or added are under
+# Validation/spinach-overlay/, each as it stands at 7c245c3a and at its path in
+# Spinach's tree, beside a notice that gives Spinach's licence.
+#
+# scripts/sync_reference.py reads this table, and no other, to rebuild the
+# reference. It checks every overlay file against its blob id below, clones the
+# source, checks out the pin, writes the overlay over it, and refuses unless the
+# result is the tree below, which is the tree of 7c245c3a. It commits the
+# overlay as one commit on the pin, so the reader's commit has another id than
+# 7c245c3a and the same tree.
+#
+# Five TAB-separated columns:
+#   kind    source | pin | tree | file
+#   value   upstream's repository (source); the commit the overlay is written
+#           over (pin); the git tree the result must have (tree); the git blob
+#           id of the file's content (file)
+#   mode    the file's git mode; `-` in the other rows
+#   status  M: the pin has the file and the overlay changes it; A: the overlay
+#           adds it; `-` in the other rows
+#   path    the file's path in Spinach's tree, and under the overlay directory;
+#           `-` in the other rows
+#
+# THE RECORD, which the script does not read. The seven commits in the order
+# the branch applies them, each with its id, author date, origin and subject,
+# and under it every file it changes. A file marked [pin] is one the overlay
+# does not carry, because the reference has the pin's copy of it:
+#   - four of upstream's fixes also edit notes under
+#     interfaces/agents/spinach-knowledge/ that upstream had changed between the
+#     pin and the fix, so those edits do not apply to the pin's copies, and the
+#     branch kept the pin's;
+#   - the capture's own commit returns
+#     tests/kernel/test_dynamic_remaining_spectral_suite.m to the pin's copy,
+#     without the checks the last fix adds to it, which need upstream code later
+#     than the pin. It also gives bas.approximation in
+#     tests/kernel/test_step_sparse_gpu.m as the string the pin's basis.m asks
+#     for, where upstream's test gives a cell, which that basis.m refuses before
+#     the test's first check (both measured with MATLAB R2025b on 2026-11-04).
+#     It changes no other file.
+# Every unmarked file is in the overlay, as the last commit to change it left
+# it. The capture's own commit is given with its subject up to an internal
+# reference.
+#
+#   59eb4eda3c63120d14b51e1072ea01fb43e8f1fd  2026-09-29  upstream  g2spinach: diagnose mismatched source-isotope metadata (#579)
+#       interfaces/agents/spinach-skill/references/inputs.md
+#       interfaces/g2spinach.m
+#       tests/interfaces/test_hfc_isotopes.m
+#   b1c3b6ef750dfcbe4dda9938a59392b97fdab5b0  2026-10-03  upstream  Separate propagator cache entries by numerical policy (#591)
+#       interfaces/agents/spinach-knowledge/kernel/propagator.md  [pin]
+#       interfaces/agents/spinach-knowledge/tests/kernel/test_prop_cache.md
+#       interfaces/agents/spinach-skill/references/pitfalls.md
+#       kernel/propagator.m
+#       tests/kernel/test_prop_cache.m
+#       tests/lib/test_manifest.m
+#   a0c757b809b211256036ad8ed55e7905133e81e6  2026-10-03  upstream  fix(grape_coop): split frozen phase masks between pulses (#595)
+#       interfaces/agents/spinach-knowledge/kernel/optimcon/wrappers/grape_coop.md  [pin]
+#       interfaces/agents/spinach-knowledge/tests/kernel/test_coop_gradient.md  [pin]
+#       interfaces/agents/spinach-skill/references/recipes.md
+#       kernel/optimcon/wrappers/grape_coop.m
+#       tests/kernel/test_coop_gradient.m
+#   bc52afebba2b3baf32b7aa04db2b5da318012912  2026-10-11  upstream  Support sparse GPU generators in small Hilbert step
+#       interfaces/agents/spinach-knowledge/kernel/step.md  [pin]
+#       interfaces/agents/spinach-knowledge/tests/kernel/test_step_sparse_gpu.md
+#       interfaces/agents/spinach-skill/references/contexts.md
+#       kernel/step.m
+#       tests/kernel/test_step_sparse_gpu.m
+#       tests/lib/test_manifest.m
+#   9401665926b217f1fbef8b78af4dc2ee7b84e952  2026-10-17  upstream  Use stencil-order-aware increments in derivative tests (#645)
+#       examples/fundamentals/derivative_tests/auxmat_test.m
+#       examples/fundamentals/derivative_tests/difdiff_bs_rect.m
+#       examples/fundamentals/derivative_tests/dirdiff_1.m
+#       examples/fundamentals/derivative_tests/dirdiff_2.m
+#       examples/fundamentals/derivative_tests/dirdiff_3_rect.m
+#       examples/fundamentals/derivative_tests/dirdiff_3_trap.m
+#       examples/fundamentals/derivative_tests/dirdiff_4_rect.m
+#       examples/fundamentals/derivative_tests/dirdiff_4_trap.m
+#       examples/fundamentals/derivative_tests/dirdiff_6_rect.m
+#       examples/fundamentals/derivative_tests/dirdiff_7_rect.m
+#       examples/fundamentals/derivative_tests/dirdiff_8_rect.m
+#       tests/kernel/test_coop_gradient.m
+#       tests/kernel/test_dynamic_optimcon_remaining.m
+#       tests/kernel/test_freeze_map.m
+#       tests/kernel/test_keyhole_guard.m
+#       tests/kernel/test_optimcon_grape_one_spin.m
+#       tests/kernel/test_optimcon_support_paths.m
+#   fa2963a72efbe4061670d0803070ebabeca1a7da  2026-10-22  upstream  Preserve transition weight and symmetry-block ordering in field sweeps (#657)
+#       interfaces/agents/spinach-knowledge/kernel/eigenfields/eigenfields.md  [pin]
+#       interfaces/agents/spinach-knowledge/kernel/eigenfields/voitlander.md  [pin]
+#       interfaces/agents/spinach-knowledge/kernel/utilities/rspt_eig.md  [pin]
+#       interfaces/agents/spinach-knowledge/tests/kernel/test_dynamic_remaining_spectral_suite.md  [pin]
+#       interfaces/agents/spinach-knowledge/tests/kernel/test_dynamic_voitlander.md  [pin]
+#       kernel/eigenfields/eigenfields.m
+#       kernel/eigenfields/voitlander.m
+#       kernel/utilities/rspt_eig.m
+#       tests/kernel/test_dynamic_remaining_spectral_suite.m  [pin]
+#       tests/kernel/test_dynamic_voitlander.m
+#   7c245c3aa832d5c5e8156348ce7516402698f3d5  2026-11-04  local     Run two oracles at this tree
+#       tests/kernel/test_dynamic_remaining_spectral_suite.m  [pin]
+#       tests/kernel/test_step_sparse_gpu.m
+#
+kind	value	mode	status	path
+source	https://github.com/IlyaKuprov/Spinach	-	-	-
+pin	b4d1b550da25fa4d19c6a44a0acf405d4c6aec36	-	-	-
+tree	a00df5a93b1d4c5b900815603679cda152750985	-	-	-
+file	1a21c1614ed24203819475fe1e6c51798bd17bb5	100644	M	examples/fundamentals/derivative_tests/auxmat_test.m
+file	d89dec82139ad35e93f0a3075053cdb02895111f	100644	M	examples/fundamentals/derivative_tests/difdiff_bs_rect.m
+file	322cad8c6fd7b91661a7a2edcde835cee86fe01c	100644	M	examples/fundamentals/derivative_tests/dirdiff_1.m
+file	8f12702721544e3522742ac21067b2d169642bd8	100644	M	examples/fundamentals/derivative_tests/dirdiff_2.m
+file	a16f80f8e24f2f7ecc892367eec4d172f1c94fb8	100644	M	examples/fundamentals/derivative_tests/dirdiff_3_rect.m
+file	ff4ffe02fe7f9b329fdf39c68f8eb69f802bb393	100644	M	examples/fundamentals/derivative_tests/dirdiff_3_trap.m
+file	f2f29bf82206aea2d2546f7145ac6c92d7a11095	100644	M	examples/fundamentals/derivative_tests/dirdiff_4_rect.m
+file	2ba9b51513b231202ea0860d73c306b33709d3b5	100644	M	examples/fundamentals/derivative_tests/dirdiff_4_trap.m
+file	0e3ec4743f8a61362f42e04e72e87656eebfd45e	100644	M	examples/fundamentals/derivative_tests/dirdiff_6_rect.m
+file	5ea677068614b01774f30d88f3f44e6d0c5ff4b9	100644	M	examples/fundamentals/derivative_tests/dirdiff_7_rect.m
+file	264998193c9ac5c0fa2c677cf0c5c174a333e3f3	100644	M	examples/fundamentals/derivative_tests/dirdiff_8_rect.m
+file	214a6058233b2ba0c8c01857646620883d421dd2	100644	A	interfaces/agents/spinach-knowledge/tests/kernel/test_prop_cache.md
+file	f77feb237de81c74d1c88a4c221c403cf485144e	100644	A	interfaces/agents/spinach-knowledge/tests/kernel/test_step_sparse_gpu.md
+file	9a7c3da7786dd0d64920fb802f8883008657df02	100644	M	interfaces/agents/spinach-skill/references/contexts.md
+file	0093dea0897beec3640f64c2aa61548338e24bca	100644	M	interfaces/agents/spinach-skill/references/inputs.md
+file	1085dd8f443570c840c5a3594cfc6b9edddad8d1	100644	M	interfaces/agents/spinach-skill/references/pitfalls.md
+file	d9487b3c8122605df5ca92e646c6b26cba4a4ad9	100644	M	interfaces/agents/spinach-skill/references/recipes.md
+file	d38aefe5845013ff9d3c565f9cc077e613e2d804	100644	M	interfaces/g2spinach.m
+file	026fdefc68e0e67231388b6368601993acdab3dd	100644	M	kernel/eigenfields/eigenfields.m
+file	e9b2384c0f058ec461522790a38369ea95bb0fad	100644	M	kernel/eigenfields/voitlander.m
+file	c2f60974036b2af9d04544483bf15dc026376437	100644	M	kernel/optimcon/wrappers/grape_coop.m
+file	e8f69fd237e68f55c3df3b31b87734e225337e88	100644	M	kernel/propagator.m
+file	831f130d80b561a9bd5f6e73215c36b7f7cdd7dd	100644	M	kernel/step.m
+file	7a1b513fa220243abaa609e2e143e6adf08ea8fc	100644	M	kernel/utilities/rspt_eig.m
+file	6ca197d2469d568beeb2d5d4691d391e9ab2c72e	100644	M	tests/interfaces/test_hfc_isotopes.m
+file	459583a1b01a1402c9fe731a3d8632d60a66a60b	100644	M	tests/kernel/test_coop_gradient.m
+file	86eb327472410dc72215205293ff4ee48655dc5a	100644	M	tests/kernel/test_dynamic_optimcon_remaining.m
+file	ced686a6d0d5d5eb5919660c34a5a2980085ba26	100644	M	tests/kernel/test_dynamic_voitlander.m
+file	5be34cd537d21132dc79d19a8450d77183e08273	100644	M	tests/kernel/test_freeze_map.m
+file	c335de2f7d2f1b46d0c57ff4b608ca5f568c5544	100644	M	tests/kernel/test_keyhole_guard.m
+file	89d738013bcaea288367dfffb16709c75aa0aea7	100644	M	tests/kernel/test_optimcon_grape_one_spin.m
+file	5792f669ec09e48622280603fa911079148ddff4	100644	M	tests/kernel/test_optimcon_support_paths.m
+file	8f8dcdb3c762742fa3351c78d176e20685945105	100644	A	tests/kernel/test_prop_cache.m
+file	e6d01b63b0ed074dc71f589bfa5f7797f59df6f9	100644	A	tests/kernel/test_step_sparse_gpu.m
+file	496655a64d71090b2e38314d13df54520842a78b	100644	M	tests/lib/test_manifest.m

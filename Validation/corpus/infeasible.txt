@@ -1,0 +1,58 @@
+# Validation/corpus/infeasible.txt -- examples no batch can finish.
+#
+# The one-off sweep, scripts/oneoff_sweep.py, leaves every example named here
+# out of the lists it derives (derive_lists, which reads the first column
+# through guards_infeasible_keys in scripts/lib/runner_guards.sh). It names
+# none of them and never checks this file, so a key that names no roster row
+# would hold nothing out, in silence. After an edit, check the file. This
+# prints each faulty row -- not two TAB-separated fields, a blank reason, a key
+# that is not the first column of a row of roster.txt, or a key listed twice --
+# and nothing when the file is sound:
+#
+#   awk -F'\t' 'NR == FNR { if ($1 != "") roster[$1] = 1; next }
+#       /^#/ || /^[[:space:]]*$/ || $1 == "example" { next }
+#       NF != 2 || $2 ~ /^[[:space:]]*$/ || !($1 in roster) || seen[$1]++ { print FILENAME ":" FNR ": " $0 }' \
+#       Validation/corpus/roster.txt Validation/corpus/infeasible.txt
+#
+# TO RUN ONE, name it to the sweep: with --include-infeasible, the held-out
+# examples that --examples names are planned and run like any other, both
+# sides, and --sizes gives each the cores and the cap it needs. A size is a
+# rung of the ladder, at most 48 cores, what one lu48 node of COSMOS holds,
+# and the cap with 600 s of slack may not exceed MAX_JOB_TIME_S, 7 days, the
+# longest job lu48 allows; both are this site's, set in
+# scripts/lib/oneoff_sizing.py and scripts/oneoff_sweep.py. From the
+# repository root:
+#
+#   mkdir -p tmp/<name> && printf '%s\n' '<example>' > tmp/<name>/examples.txt
+#   printf '%s\t%s\t%s\n' '<example>' 48 '<cap in seconds>' > tmp/<name>/sizes.tsv
+#   .venv/bin/python scripts/oneoff_sweep.py plan --examples tmp/<name>/examples.txt \
+#       --include-infeasible --sizes tmp/<name>/sizes.tsv
+#   .venv/bin/python scripts/oneoff_sweep.py start <RUNDIR> --examples tmp/<name>/examples.txt \
+#       --include-infeasible --sizes tmp/<name>/sizes.tsv --keep-captures
+#
+# Without --keep-captures, `start` moves every earlier capture aside, and a
+# comparison then sees this run's examples alone. Each side runs from a
+# directory of its own in its job's scratch, so a file an example saves by a
+# bare name (ct_selective's ct_pulse.mat, the OC-MQMAS waveforms, snmr_gb1's
+# gb1_workspace.pkl) reaches neither the checkout nor the reference tree.
+#
+# TO TAKE ONE OUT of this list, delete its row. The sweep plans it at its next
+# `start` of a new RUNDIR; a RUNDIR already started keeps the lists it froze.
+#
+# Two TAB-separated columns under the header row: the example, as the first
+# column of roster.txt names it, and why no batch can finish it. A line that
+# begins with # is a comment.
+example	why
+esr_sol_pulsed/mas_diamond_p1.py	Upstream prices it at 'hours on a 256-core node' (its .m header). An extrapolation of 2026-09-22 put Python at 770 to 940 CPU-hours (an estimate, from unit costs at max_rank=2700 and nphases=100). On 48 cores at ideal scaling that is 16.0 to 19.6 h: past the 12 h cap of the hours tier it was priced against when this list was made, where each side would spend about 576 core-hours (48 cores x 12 h) on a TIMEOUT, but inside the sweep's longest cap, 24 h. MATLAB's side has no estimate beyond upstream's. Its parity evidence is a reduced probe of both sides of 2026-09-22 (100 orientations, max_rank=60, 21 points: CLOSE, 1.2e-7 to 4.2e-7). Held out since this list was made (2026-10-14).
+optimal_control/case_studies/Smelko_ChemRxiv_2026/mq_excitation.py	500 L-BFGS iterations over a 16,000-member ensemble (200 crystallite orientations x 80 rotor phases), which upstream prices at 'hours on 128 cores'. An lu48 node has 48, so it takes at least 2.7 times longer by linear scaling (an estimate), against the 12 h cap: about 576 core-hours per side on a TIMEOUT. Held out since this list was made (2026-10-14).
+optimal_control/case_studies/Smelko_ChemRxiv_2026/mq_conversion.py	500 L-BFGS iterations over a 16,000-member ensemble (200 crystallite orientations x 80 rotor phases), which upstream prices at 'hours on 128 cores'. An lu48 node has 48, so it takes at least 2.7 times longer by linear scaling (an estimate), against the 12 h cap: about 576 core-hours per side on a TIMEOUT. Held out since this list was made (2026-10-14).
+nmr_proteins/noesyhsqc_ubiquitin_deut.py	Upstream prices it at 'a week on 32 cores, needs 512 GB of RAM' (its .m header), about twice the 238 GiB or so that an lu48 node gives a 48-core job. In the 2026-10-15 sweep both sides ran out of memory at smaller sizes, then timed out at the 12 h cap at 32 cores (peaks 123,091 MB Python and 65,136 MB MATLAB, lower bounds): 768 core-hours in the final rows. Held out after the 2026-10-15 sweep, on 2026-10-22.
+esr_liq_pulsed/relaxation_parafluorotoluene.py	Python timed out at the 12 h cap at 48 cores with 0.02 of them busy (cpu_s 43,310.9 over 43,201.9 s wall), its Redfield integrals running one at a time in redfield_integral_serial: up to about 60 h if its 25 integrals cost alike. MATLAB ran out of memory at 8, 16, 32 and 48 cores (at 48 a kill below the job's own limit, read as the node's, recorded FAIL after 356.4 s at a 244,729.6 MB peak), and its .m header says it 'requires at least 16 GB of RAM per CPU core', where an lu48 core has 5,300 MB. 576 core-hours in the final Python row. Held out after the 2026-10-15 sweep, on 2026-10-22.
+nmr_stochastic/snmr_gb1.py	Upstream says it 'requires a terabyte of RAM and NVidia A100 GPU' (its .m header), and the .m moves its trajectory onto the GPU with gpuArray, with no CPU branch. In the 2026-10-15 sweep both sides timed out at the 12 h cap at 16 cores (peaks 28,967.6 MB Python and 54,036.4 MB MATLAB, lower bounds): 384 core-hours in the final rows. Held out after the 2026-10-15 sweep, on 2026-10-22.
+extremes/phosphorus_cluster.py	Upstream warns that it 'needs 32+ CPU cores, 128+ GB of RAM and a strong FP64 capable Nvidia GPU' (its .m header). In the 2026-10-15 sweep both sides ran out of memory at smaller sizes, then timed out at the 3 h cap of an untiered example at 32 cores, with 0.10 of them busy in MATLAB and 0.03 in Python (peaks 126,000.6 MB MATLAB and 76,521.0 MB Python, lower bounds): 192 core-hours in the final rows. Held out after the 2026-10-15 sweep, on 2026-10-22.
+nmr_solids/mas_powder_suc_gridfree.py	Upstream prices it at 'hours on a Tesla V100 GPU, much longer on CPU' (its .m header). In the 2026-10-15 sweep both sides timed out at the 12 h cap at 2 cores, with 0.50 of them busy in Python and 0.61 in MATLAB: 48 core-hours in the final rows. Held out after the 2026-10-15 sweep, on 2026-10-22.
+nmr_solids/mas_powder_trp_gridfree.py	Upstream prices it at 'hours on a Tesla V100 GPU, much longer on CPU' (its .m header). In the 2026-10-15 sweep both sides timed out at the 12 h cap at 1 core: 24 core-hours in the final rows. Held out after the 2026-10-15 sweep, on 2026-10-22.
+nmr_spen/ufmq_6spin.py	Upstream prices it at 'hours on NVidia Tesla A100, much longer on CPU' (its .m header). Its Liouville space is 16 times that of ufmq_4spin, which took 13,308.2 s (Python) and 9,637.6 s (MATLAB) at 1 core in the final capture (measured_on 2026-11-06). In the 2026-10-15 sweep both sides timed out at the 12 h cap at 2 cores, with 0.50 of them busy in Python: 48 core-hours in the final rows. Held out after the 2026-10-15 sweep, on 2026-10-22.
+extremes/ph_enc_3d_highres.py	Upstream prices it at 'eight H200 GPUs and 4 TB of RAM' (its .m header). In the 2026-10-15 sweep MATLAB ran out of memory at 1, 2 and 4 cores, then timed out at the 3 h cap of an untiered example at 8 cores with 0.41 of them busy: 24 core-hours in the final row. Its Python FAIL in 74.5 s was a port defect in phase_enc_3d's input checks, fixed on 2026-10-27, so the hold-out rests on upstream's price alone and hides no open defect. Held out after the 2026-10-15 sweep, on 2026-10-22.
+optimal_control/features_diss_drift.py	MATLAB reached L-BFGS iteration 22 of 500 in 12 h at 4 cores, 3 pool workers over a 135-member ensemble: 500/22 = 22.7 times the 12 h cap if iterations cost alike, and about 18 h even at 48 cores if it scales ideally (47 workers take the ensemble in 3 rounds where 3 take 45). Python timed out at 1 core and at 4 too; the 4-core run's log shows no iteration, and since that sweep did not unbuffer Python's output, whether it completed any is not known. Its .m header says 'Calculation time: hours.' 96 core-hours in the final rows. Held out after the 2026-10-15 sweep, on 2026-10-22.
+optimal_control/case_studies/Smelko_ChemRxiv_2026/ct_selective.py	Held out on 2026-10-22 until its dedicated 48-core run, both sides. When this list was made it was left to run, on an estimate of about 2.7 h at 48 cores; the 2026-10-15 sweep's figures below put Python's side well past that. Upstream prices it at 'about an hour on 128 cores' (its .m header). In the 2026-10-15 sweep both sides timed out at the 12 h cap at 4 cores: MATLAB made 123 of 500 L-BFGS iterations, so about 3.1 h at 48 cores (47 workers) to 4.1 h (by cores) if it scales ideally; Python made at least the 16 its log shows, and at most about 72 counting its output lost in the buffer, so about 7 to 31 h at 48 cores even then. A routine sweep would size it at 4 cores again: about 96 core-hours on a TIMEOUT.

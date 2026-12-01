@@ -1,0 +1,123 @@
+test	matlab_id	matlab_status	python_status	verdict	max_divergence	worst_check	checks_compared	checks_matlab_only	checks_python_only	matlab_s	python_s	matlab_error	python_error	matlab_release
+test_apodisation_exp_window	kernel/apodisation_exp_window	PASS	PASS	IDENTICAL	0.000e+00	exp window and first-point half	1	0	0	0.010	0.000			R2025b+shim
+test_c2spinach	interfaces/c2spinach	PASS	PASS	IDENTICAL	0.000e+00	glued record value	8	0	0	0.178	0.073			R2025b+shim
+test_cache_temp_scratch	kernel/cache_temp_scratch	PASS	PASS	NO_NUMERIC	-	-	12	0	0	2.011	0.473			R2025b+shim
+test_chemical_exchange_conservation	kernel/chemical_exchange_conservation	PASS	PASS	IDENTICAL	0.000e+00	zero column sums	1	0	0	0.082	0.011			R2025b+shim
+test_commutator_utility	kernel/commutator_utility	PASS	PASS	IDENTICAL	0.000e+00	non-commuting pair	2	0	0	0.005	0.000			R2025b+shim
+test_coop_gradient	kernel/coop_gradient	PASS	PASS	LOOSE	6.963e-02	fixture 3 zeeman-liouv square h=6.1e-06	247	0	0	46.493	14.661			R2025b+shim
+test_ctx_doublerot_acquire	kernel/ctx_doublerot_acquire	PASS	PASS	IDENTICAL	0.000e+00	doublerot FID length	3	0	0	0.337	0.041			R2025b+shim
+test_ctx_floquet_acquire	kernel/ctx_floquet_acquire	PASS	PASS	TIGHT	2.194e-08	floquet zero-time signal	3	0	0	0.133	0.161			R2025b+shim
+test_ctx_gridfree_acquire	kernel/ctx_gridfree_acquire	PASS	PASS	IDENTICAL	0.000e+00	gridfree FID length	3	0	0	0.581	0.046			R2025b+shim
+test_ctx_liquid_acquire	kernel/ctx_liquid_acquire	PASS	PASS	IDENTICAL	0.000e+00	liquid context FID	1	0	0	0.352	0.014			R2025b+shim
+test_ctx_powder_average	kernel/ctx_powder_average	PASS	PASS	IDENTICAL	0.000e+00	weighted powder sum	1	0	0	0.209	0.077			R2025b+shim
+test_ctx_powder_crystal	kernel/ctx_powder_crystal	PASS	PASS	IDENTICAL	0.000e+00	single orientation powder	1	0	0	0.391	0.016			R2025b+shim
+test_ctx_singlerot_acquire	kernel/ctx_singlerot_acquire	PASS	PASS	IDENTICAL	0.000e+00	singlerot FID length	3	0	0	0.119	0.020			R2025b+shim
+test_diagonal_guard	kernel/diagonal_guard	PASS	PASS	CLOSE	5.553e-05	coherent trace	20	0	0	1.210	0.167			R2025b+shim
+test_dynamic_chem_geometry_suite	kernel/dynamic_chem_geometry_suite	PASS	PASS	CLOSE	4.261e-06	chemshifts ppm	16	0	0	0.033	0.002			R2025b+shim
+test_dynamic_cubic_mex_suite	kernel/dynamic_cubic_mex_suite	PASS	PASS	CLOSE	5.241e-05	cubic_roots three endpoint roots	10	1	0	0.024	0.030			R2025b+shim
+test_dynamic_equilibrium_frontends	kernel/dynamic_equilibrium_frontends	PASS	PASS	TIGHT	4.084e-08	steady squaring solver	8	0	0	0.259	0.018			R2025b+shim
+test_dynamic_examples_smoke	examples/dynamic_examples_smoke	PASS	PASS	CLOSE	7.065e-06	CT-COSY spectrum sum	12	0	0	0.681	0.301			R2025b+shim
+test_dynamic_filter_frontends	kernel/dynamic_filter_frontends	PASS	PASS	CLOSE	7.744e-04	spinlock Y projection	10	0	0	58.729	0.055			R2025b+shim
+test_dynamic_fp_contexts	kernel/dynamic_fp_contexts	PASS	PASS	TIGHT	7.978e-11	imaging flow conservation	29	0	0	0.554	0.023			R2025b+shim
+test_dynamic_frame_frontends	kernel/dynamic_frame_frontends	PASS	PASS	CLOSE	2.820e-06	carrier proton frequency	15	0	0	0.887	0.121			R2025b+shim
+test_dynamic_grid_plot	kernel/dynamic_grid_plot	PASS	PASS	IDENTICAL	0.000e+00	grid_plot supplied patch count	6	0	0	0.355	0.039			R2025b+shim
+test_dynamic_integrity_includes_mex_suite	kernel/dynamic_integrity_includes_mex	PASS	PASS	IDENTICAL	0.000e+00	serial Redfield include integral	37	0	0	6.560	0.685			R2025b+shim
+test_dynamic_iserstep_highorder	kernel/dynamic_iserstep_highorder	PASS	PASS	CLOSE	1.731e-05	iserstep Hermiticity RKMK-DP8	16	0	0	0.257	0.083			R2025b+shim
+test_dynamic_metadata_partition_suite	kernel/dynamic_metadata_partition_suite	PASS	PASS	LOOSE	2.280e-03	transfermat exact recovery	10	0	0	0.020	0.002			R2025b+shim
+test_dynamic_optimcon_remaining	kernel/dynamic_optimcon_remaining	PASS	PASS	LOOSE	1.201e-02	amp_root waveform	63	1	0	6.874	0.799			R2025b+shim
+test_dynamic_overload_cell_struct_suite	kernel/dynamic_overload_cell_struct_suite	PASS	PASS	IDENTICAL	0.000e+00	cell plus first element	28	1	0	0.034	0.002			R2025b+shim
+test_dynamic_overload_sparse_polyadic_suite	kernel/dynamic_overload_sparse_polyadic_suite	PASS	PASS	IDENTICAL	0.000e+00	rcv sparse conversion	58	5	0	1.156	0.030			R2025b+shim
+test_dynamic_overload_ttclass_suite	kernel/dynamic_overload_ttclass_suite	PASS	PASS	CLOSE	1.016e-04	ttclass tensor mtimes	56	4	0	0.290	0.011			R2025b+shim
+test_dynamic_parse_text_reporting_suite	kernel/dynamic_parse_text_reporting_suite	PASS	PASS	IDENTICAL	0.000e+00	human2opspec Lx coefficients	11	0	0	0.029	0.001			R2025b+shim
+test_dynamic_physics_formulae_suite	kernel/dynamic_physics_formulae_suite	PASS	PASS	CLOSE	2.230e-05	oscillator hermiticity	15	0	0	0.068	0.015			R2025b+shim
+test_dynamic_propagation_frontends	kernel/dynamic_propagation_frontends	PASS	PASS	CLOSE	1.877e-05	step Hilbert commutator branch	21	0	0	0.461	0.053			R2025b+shim
+test_dynamic_pulse_utilities_deep	kernel/dynamic_pulse_utilities_deep	PASS	PASS	LOOSE	1.044e-03	rseq_compiler composite y pulse	31	0	0	7.379	0.053			R2025b+shim
+test_dynamic_relaxation_models_suite	kernel/dynamic_relaxation_models_suite	PASS	PASS	CLOSE	2.148e-06	scalar Redfield zero-H0 integral	18	0	0	0.555	0.069			R2025b+shim
+test_dynamic_remaining_core_suite	kernel/dynamic_remaining_core_suite	PASS	PASS	LOOSE	1.221e-02	adelim induced relaxation	33	3	0	0.188	0.022			R2025b+shim
+test_dynamic_remaining_parallel_suite	kernel/dynamic_remaining_parallel_suite	PASS	PASS	IDENTICAL	0.000e+00	ngce zero stochastic Hamiltonian	3	1	1	1.403	0.297			R2025b+shim
+test_dynamic_remaining_regularisation_suite	kernel/dynamic_remaining_regularisation_suite	PASS	PASS	IDENTICAL	0.000e+00	tikhonov scalar solution	6	0	0	1.093	0.039			R2025b+shim
+test_dynamic_remaining_spectral_suite	kernel/dynamic_remaining_spectral_suite	PASS	PASS	CLOSE	6.256e-06	eigenfields two-root Jacobians	20	0	0	0.373	0.660			R2025b+shim
+test_dynamic_rlx_split_suite	kernel/dynamic_rlx_split_suite	PASS	PASS	IDENTICAL	0.000e+00	longitudinal block	4	0	0	0.063	0.008			R2025b+shim
+test_dynamic_shaped_pulses_deep	kernel/dynamic_shaped_pulses_deep	PASS	PASS	CLOSE	1.663e-04	shaped_pulse_af expm propagator	24	0	0	0.188	0.054			R2025b+shim
+test_dynamic_spin_edit_suite	kernel/dynamic_spin_edit_suite	PASS	PASS	NO_NUMERIC	-	-	26	0	0	0.126	0.004			R2025b+shim
+test_dynamic_state_equilibrium_suite	kernel/dynamic_state_equilibrium_suite	PASS	PASS	TIGHT	1.335e-07	Zeeman-Liouville Boltzmann state	5	0	0	0.075	0.006			R2025b+shim
+test_dynamic_state_projection_suite	kernel/dynamic_state_projection_suite	PASS	PASS	CLOSE	8.837e-05	isotropic zftrip projection	19	0	0	0.623	0.422			R2025b+shim
+test_dynamic_superop	kernel/dynamic_superop	PASS	PASS	IDENTICAL	0.000e+00	superop unit shortcut	6	0	0	0.101	0.014			R2025b+shim
+test_dynamic_trajectory_frontends	kernel/dynamic_trajectory_frontends	PASS	PASS	IDENTICAL	0.000e+00	trajan explicit time axis	10	0	0	7.901	0.100			R2025b+shim
+test_dynamic_voitlander	kernel/dynamic_voitlander	PASS	PASS	CLOSE	1.494e-04	voitlander missing vertex conservation	10	0	0	0.996	4.584			R2025b+shim
+test_euler_rotation_matrix	kernel/euler_rotation_matrix	PASS	PASS	CLOSE	1.608e-06	active Z rotation	4	0	0	0.008	0.000			R2025b+shim
+test_exponential_krylov_suite	kernel/exponential_krylov_suite	PASS	PASS	LOOSE	1.851e-02	arnoldi orthonormal basis	10	0	0	0.090	0.003			R2025b+shim
+test_finite_difference_suite	kernel/finite_difference_suite	PASS	PASS	LOOSE	1.264e-03	fourdif second derivative	24	0	0	0.065	0.023			R2025b+shim
+test_freeze_map	optimcon/freeze_map	PASS	PASS	LOOSE	1.464e-03	curv f2 r2 v2 gradient	297	0	0	32.443	4.508			R2025b+shim
+test_giant_cache	kernel/giant_cache	PASS	PASS	IDENTICAL	0.000e+00	order 1 retention 1	9	0	0	2.135	1.124			R2025b+shim
+test_giant_ham_descr	kernel/giant_ham_descr	PASS	PASS	CLOSE	3.690e-05	giant spin Hamiltonian strong	4	0	0	0.476	0.098			R2025b+shim
+test_graph_geometry_suite	kernel/graph_geometry_suite	PASS	PASS	IDENTICAL	0.000e+00	cubic_lattice coordinates	16	0	0	0.195	0.002			R2025b+shim
+test_grid_geometry_suite	kernel/grid_geometry_suite	PASS	PASS	LOOSE	7.039e-02	sphtrsubd unit norms	42	0	0	0.195	0.018			R2025b+shim
+test_hfc_isotopes	interfaces/hfc_isotopes	PASS	PASS	IDENTICAL	0.000e+00	same isotope	59	0	0	0.254	0.042			R2025b+shim
+test_hilb_pulse_prop	kernel/hilb_pulse_prop	PASS	PASS	CLOSE	2.462e-05	expm-pwl cutoff=0 fixture=1 state	696	1	0	3.840	13.331			R2025b+shim
+test_hilbert_operator	kernel/hilbert_operator	PASS	PASS	CLOSE	2.230e-05	L- operator	5	0	0	0.083	0.012			R2025b+shim
+test_hilbert_state	kernel/hilbert_state	PASS	PASS	CLOSE	1.115e-05	Lx state	3	0	0	0.064	0.007			R2025b+shim
+test_homodec_adapt	kernel/homodec_adapt	PASS	PASS	TIGHT	7.285e-10	Hilbert/native FID	8	0	0	1.422	0.208			R2025b+shim
+test_indexing_inverse_suite	kernel/indexing_inverse_suite	PASS	PASS	IDENTICAL	0.000e+00	serpentine base one	15	0	0	0.027	0.002			R2025b+shim
+test_indexing_roundtrip_suite	kernel/indexing_roundtrip_suite	PASS	PASS	IDENTICAL	0.000e+00	lin2lm/lm2lin inverse	9	0	0	0.031	0.001			R2025b+shim
+test_keyhole_guard	kernel/keyhole_guard	PASS	PASS	LOOSE	1.246e-02	zeeman-wavef lbfgs gradient	66	0	0	5.108	0.797			R2025b+shim
+test_kinetics_generator_suite	kernel/kinetics_generator_suite	PASS	PASS	LOOSE	6.592e-03	equilibrate two-state detailed balance	7	0	0	0.146	0.011			R2025b+shim
+test_kinetics_invariants_suite	kernel/kinetics_invariants_suite	PASS	PASS	LOOSE	1.322e-03	equilibrate two-site detailed balance	6	0	0	0.131	0.013			R2025b+shim
+test_linear_perturbation_suite	kernel/linear_perturbation_suite	PASS	PASS	CLOSE	7.773e-04	transfermat exact recovery	16	0	0	0.066	0.008			R2025b+shim
+test_liouville_commutator	kernel/liouville_commutator	PASS	PASS	IDENTICAL	0.000e+00	comm=left-right	1	0	0	0.047	0.007			R2025b+shim
+test_liquid_single_spin_fid	kernel/liquid_single_spin_fid	PASS	PASS	IDENTICAL	0.000e+00	constant zero-offset FID	1	0	0	0.070	0.008			R2025b+shim
+test_lowlevel_utilities_suite	kernel/lowlevel_utilities_suite	PASS	PASS	TIGHT	2.022e-08	spden unit scaled frequency	23	0	0	0.046	0.002			R2025b+shim
+test_matrix_utility_suite	kernel/matrix_utility_suite	PASS	PASS	IDENTICAL	0.000e+00	acomm	21	0	0	0.153	0.007			R2025b+shim
+test_mode_removal	kernel/mode_removal	PASS	PASS	TIGHT	8.216e-07	Hermitian Hamiltonian	235	0	0	50.589	97.831			R2025b+shim
+test_multiprop_adaptive	kernel/multiprop_adaptive	PASS	PASS	LOOSE	1.128e-02	sparse diagonal vector propagation	10	0	0	0.039	0.005			R2025b+shim
+test_nmr_liquids_alignment_suite	kernel/nmr_liquids_alignment_suite	PASS	PASS	IDENTICAL	0.000e+00	gCOSY P finite	15	0	0	1.432	0.283			R2025b+shim
+test_operator_basis_suite	kernel/operator_basis_suite	PASS	PASS	LOOSE	2.220e-03	oper2bm reconstruction	33	0	0	0.238	0.078			R2025b+shim
+test_operator_conversion_suite	kernel/operator_conversion_suite	PASS	PASS	TIGHT	4.796e-09	lindbladian rate calibration	8	0	0	0.075	0.008			R2025b+shim
+test_operator_elementary_suite	kernel/operator_elementary_suite	PASS	PASS	CLOSE	2.699e-04	boson_ortho off-diagonal Gram	23	0	0	0.026	0.032			R2025b+shim
+test_operator_expansion_suite	kernel/operator_expansion_suite	PASS	PASS	CLOSE	7.179e-05	oper2ist reconstruction	18	0	0	0.202	0.067			R2025b+shim
+test_optimcon_grape_one_spin	optimcon/grape_one_spin	PASS	PASS	CLOSE	1.134e-04	grape_hilb gradient	9	0	0	0.851	0.007			R2025b+shim
+test_optimcon_support_paths	optimcon/support_paths	PASS	PASS	CLOSE	9.376e-04	penalty SNSA gradient	40	0	0	0.124	0.031			R2025b+shim
+test_orca_parser	interfaces/orca_parser	PASS	PASS	IDENTICAL	0.000e+00	methyl radical g-tensor	5	0	0	0.143	0.010			R2025b+shim
+test_orientation_average_suite	kernel/orientation_average_suite	PASS	PASS	IDENTICAL	0.000e+00	zero Euler orientation	2	0	0	0.233	0.007			R2025b+shim
+test_overload_arithmetic_suite	kernel/overload_arithmetic_suite	PASS	PASS	IDENTICAL	0.000e+00	cell plus first element	40	0	0	0.131	0.008			R2025b+shim
+test_pauli_spin_half_algebra	kernel/pauli_spin_half_algebra	PASS	PASS	IDENTICAL	0.000e+00	Sx textbook matrix	9	0	0	0.337	0.002			R2025b+shim
+test_pauli_spin_one_algebra	kernel/pauli_spin_one_algebra	PASS	PASS	CLOSE	7.660e-06	[Sx,Sy]=iSz	6	0	0	0.008	0.001			R2025b+shim
+test_perm_group_suite	kernel/perm_group_suite	PASS	PASS	IDENTICAL	0.000e+00	perm_group S6A elements	37	0	0	0.208	0.474			R2025b+shim
+test_pi_pulse_rotation	kernel/pi_pulse_rotation	PASS	PASS	LOOSE	1.178e-02	Lz inverted by X pi pulse	1	0	0	0.049	0.006			R2025b+shim
+test_plotting_helpers_offscreen	kernel/plotting_helpers_offscreen	PASS	PASS	IDENTICAL	0.000e+00	scale_figure width	36	0	0	3.207	0.292			R2025b+shim
+test_plotting_remaining_suite	kernel/plotting_remaining_suite	PASS	PASS	TIGHT	1.285e-08	fft_freq_axis unshifted	49	2	0	2.473	0.188			R2025b+shim
+test_polyadic_kron	kernel/polyadic_kron	PASS	PASS	CLOSE	4.270e-04	trial 3 shape 3 order 2 action	83	0	0	0.362	0.100			R2025b+shim
+test_ppm_hz_roundtrip	kernel/ppm_hz_roundtrip	PASS	PASS	TIGHT	8.146e-09	1H inverse conversion	4	0	0	0.004	0.000			R2025b+shim
+test_prop_cache	kernel/prop_cache	PASS	PASS	IDENTICAL	0.000e+00	cleanup policy hit	9	0	0	0.425	0.569			R2025b+shim
+test_pulses_propagation_suite	kernel/pulses_propagation_suite	PASS	PASS	CLOSE	2.499e-04	polar-cartesian phase Hessian round-trip	27	0	0	0.086	0.014			R2025b+shim
+test_pulses_waveform_suite	kernel/pulses_waveform_suite	PASS	PASS	CLOSE	2.122e-06	pulse_shape sinc3 nodes	27	0	0	0.130	0.006			R2025b+shim
+test_relaxation_t2_rate	kernel/relaxation_t2_rate	PASS	PASS	IDENTICAL	0.000e+00	R2 eigenvalue on L+	1	0	0	0.086	0.006			R2025b+shim
+test_remtrace_tensor	kernel/remtrace_tensor	PASS	PASS	IDENTICAL	0.000e+00	explicit isotropic subtraction	3	0	0	0.004	0.000			R2025b+shim
+test_rf_cartesian_polar	kernel/rf_cartesian_polar	PASS	PASS	LOOSE	1.839e-01	RF x coordinate	6	0	0	0.012	0.000			R2025b+shim
+test_rotor_assume	kernel/rotor_assume	PASS	PASS	LOOSE	9.142e-03	repeated matching frames	59	0	0	8.675	3.286			R2025b+shim
+test_scalar_coupling_hamiltonian	kernel/scalar_coupling_hamiltonian	PASS	PASS	TIGHT	4.228e-07	isotropic J Hamiltonian	1	0	0	0.095	0.031			R2025b+shim
+test_shaped_pulse_rotation	kernel/shaped_pulse_rotation	PASS	PASS	LOOSE	1.178e-02	rectangular X pi pulse	1	0	0	0.055	0.009			R2025b+shim
+test_sim2liouv_cache	kernel/sim2liouv_cache	PASS	PASS	IDENTICAL	0.000e+00	canonical converted hash	8	0	0	1.355	0.160			R2025b+shim
+test_slowpass_fft_parity	kernel/slowpass_fft_parity	PASS	PASS	CLOSE	3.719e-05	slowpass FFT amplitude	2	0	0	0.348	0.272			R2025b+shim
+test_slr_pulse	kernel/slr_pulse	PASS	PASS	CLOSE	1.577e-04	SLR duration sum	19	0	0	0.340	0.139			R2025b+shim
+test_sparse_tensor_graph_suite	kernel/sparse_tensor_graph_suite	PASS	PASS	IDENTICAL	0.000e+00	sparse2csr row pointer	11	0	0	0.025	0.002			R2025b+shim
+test_sparse_tensor_utility_suite	kernel/sparse_tensor_utility_suite	PASS	PASS	IDENTICAL	0.000e+00	kronm vector product	9	0	0	0.014	0.001			R2025b+shim
+test_spsortrows_mex_suite	kernel/spsortrows_mex_suite	PASS	PASS	NO_NUMERIC	-	-	6	0	0	0.105	0.084			R2025b+shim
+test_spunicols_mex_suite	kernel/spunicols_mex_suite	PASS	PASS	NO_NUMERIC	-	-	8	0	0	0.083	0.130			R2025b+shim
+test_srsk_form	kernel/srsk_form	PASS	PASS	CLOSE	5.608e-05	Zeeman transverse decay	13	0	0	0.344	0.070			R2025b+shim
+test_srsk_thermal	kernel/srsk_thermal	PASS	PASS	LOOSE	3.173e-03	equilibrium labframe, J=-100	166	0	0	11.516	4.226			R2025b+shim
+test_state_constructor_suite	kernel/state_constructor_suite	PASS	PASS	CLOSE	2.775e-04	zftrip trace	20	0	0	1.191	0.986			R2025b+shim
+test_states_composite_suite	kernel/states_composite_suite	PASS	PASS	CLOSE	2.400e-06	triplet-up projector	12	0	0	0.604	0.632			R2025b+shim
+test_step_matches_expm	kernel/step_matches_expm	PASS	PASS	IDENTICAL	0.000e+00	step versus expm	1	0	0	0.054	0.003			R2025b+shim
+test_step_sparse_gpu	kernel/step_sparse_gpu	PASS	PASS	CLOSE	1.095e-05	fixture=2 route=1 cell=1 state 2	18	1	0	0.197	0.032			R2025b+shim
+test_step_zero_time	kernel/step_zero_time	PASS	PASS	IDENTICAL	0.000e+00	rho(t=0)=rho(0)	1	0	0	0.036	0.002			R2025b+shim
+test_tensor_vector_suite	kernel/tensor_vector_suite	PASS	PASS	TIGHT	3.597e-07	offsetof isotropic shift	13	0	0	0.139	0.002			R2025b+shim
+test_transform_rotation_suite	kernel/transform_rotation_suite	PASS	PASS	LOOSE	5.769e-02	anax2dcm axis normalisation	30	0	0	0.060	0.005			R2025b+shim
+test_transform_roundtrip_suite	kernel/transform_roundtrip_suite	PASS	PASS	LOOSE	1.497e-02	anax2qter/qter2anax rotation	14	0	0	0.113	0.002			R2025b+shim
+test_transform_tensor_suite	kernel/transform_tensor_suite	PASS	PASS	CLOSE	6.218e-05	axis_tsymm z-axis average	28	0	0	0.049	0.016			R2025b+shim
+test_transform_units_coordinates_suite	kernel/transform_units_coordinates_suite	PASS	PASS	TIGHT	2.145e-07	cgsppm2ang inverse	18	0	0	0.041	0.001			R2025b+shim
+test_tt_phase	kernel/tt_phase	PASS	PASS	LOOSE	2.801e-03	2 cores, rank 3, scale 0.2, phase 2.00+3.00i	147	0	0	0.156	0.096			R2025b+shim
+test_unit_conversion_suite	kernel/unit_conversion_suite	PASS	PASS	IDENTICAL	0.000e+00	hartree2joule	7	0	0	0.005	0.000			R2025b+shim
+test_wave_basis_orthonormality	kernel/wave_basis_orthonormality	PASS	PASS	CLOSE	1.860e-04	legendre Gram matrix	3	0	0	1.014	0.002			R2025b+shim
+test_wigner_angular_suite	kernel/wigner_angular_suite	PASS	PASS	LOOSE	1.496e-03	spher_harmon Y10	11	0	0	6.678	0.006			R2025b+shim
+test_zeeman_hamiltonian	kernel/zeeman_hamiltonian	PASS	PASS	CLOSE	1.019e-06	one-spin Zeeman Hamiltonian	1	0	0	0.061	0.005			R2025b+shim

@@ -1,0 +1,62 @@
+__pycache__/
+*.py[cod]
+
+# The spintropy package: a git checkout beside this one, linked here as src.
+# No trailing slash, so that the link itself is matched.
+/src
+# MATLAB Spinach, made by scripts/sync_reference.py, and the directory it builds in
+/Spinach-main-live
+/Spinach-main-live.partial
+# A Python environment, a directory or a link to one
+.venv
+# This device's overrides of the host profile; scripts/host.conf.example is the template
+scripts/host.conf
+
+# Scratch: job output, a sweep's staged template, the two test recordings
+tmp/
+# A sweep's records, where README.md puts them
+/runs/
+# The Zenodo deposit the builder writes, a folder or a link to one: no trailing
+# slash, so that a link is matched too
+/Zenodo
+
+# What a sweep captures. The published run's captures are on Zenodo (README.md).
+Validation/python-data/
+Validation/matlab-data/
+Validation/python-text/
+Validation/matlab-text/
+Validation/python-plots/
+Validation/matlab-plots/
+Validation/python-data.superseded-*/
+Validation/matlab-data.superseded-*/
+Validation/python-plots.superseded-*/
+Validation/matlab-plots.superseded-*/
+Validation/python-text.superseded-*/
+Validation/matlab-text.superseded-*/
+ValidationGPU/python-data/
+ValidationGPU/matlab-data/
+ValidationGPU/python-text/
+ValidationGPU/matlab-text/
+ValidationGPU/python-plots/
+ValidationGPU/matlab-plots/
+ValidationGPU/python-data.superseded-*/
+ValidationGPU/matlab-data.superseded-*/
+ValidationGPU/python-plots.superseded-*/
+ValidationGPU/matlab-plots.superseded-*/
+ValidationGPU/python-text.superseded-*/
+ValidationGPU/matlab-text.superseded-*/
+# The side-by-side composites written from the two figure folders
+Validation/figureComparison/
+Validation/figureComparison.superseded-*/
+ValidationGPU/figureComparison/
+ValidationGPU/figureComparison.superseded-*/
+
+# Test and linter caches
+.pytest_cache/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,25 @@
+# Examples that are compared, and still draw a figure that is not reproducible.
+#
+# A row is a roster path (the example's path under src/spintropy/examples/).
+# It names an example whose captured results do not depend on any random
+# number, free choice or clock, so the two sides are compared on them, while
+# one of its figures does: that figure differs between the two sides, and from
+# one run to the next, without a defect of the port. An example that cannot
+# be compared at all is in nondeterministic_examples.txt, not here.
+#
+# The line above each row says what the figure depends on.
+
+# The optimiser starts from a random guess; the captured spectrum is the hard pulse's, drawn after it
+optimal_control/magic_pulse_phase.py
+# Pink noise drawn after a seed the two languages do not share
+quantum_tech/circuit_qed/cavity_binomial_safe.py
+quantum_tech/circuit_qed/cavity_safe_dephasing.py
+# The repulsion grid starts from random points
+fundamentals/quadratures/grid_diagrams.py
+fundamentals/quadratures/grid_leb_vs_etc.py
+# A random walk gives the trajectory the plotted estimate is taken from
+relaxation_theory/from_md/ngce_test.py
+# The eigenvector drawn belongs to a degenerate pair of levels, and the solver may return any vector of the pair
+fundamentals/nuclear_structure/woods_saxon.py
+# One panel shows wall clock times
+nmr_spen/conv_test.py

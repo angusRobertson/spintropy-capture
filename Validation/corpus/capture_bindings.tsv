@@ -1,0 +1,46 @@
+example	name	matlab_expression	why
+# The results a generated MATLAB copy binds to a name of its own, because the .m gives them none. Read by
+# scripts/instrument_examples.py, by `apply` and by `verify` alike. Each row adds one line, name=expression;, in a
+# block just above the copy's capture call; the pristine lines of the .m are untouched. The expression is evaluated a
+# second time there, so it must be cheap and give the same value twice. The name must be a key of the example in
+# capture_keys.overrides.tsv, bound in the Python example too, and must not be a variable the .m assigns. Where the
+# result is several outputs of one call, the name is a bracketed list, [r1,r2], with ~ for an output nothing captures.
+# A result that a function draws and returns to no one is read back from its figure, which costs no second evaluation
+# (the three fieldscan_enlev rows and the four soft DEER examples' rows; a trial of 2026-11-19, awaiting the PI's ruling).
+#
+# Blank lines and lines that start with # are ignored.
+relaxation_theory/csa_csa_xcorr_1.py	R	relaxation(spin_system)	the .m shows disp(full(relaxation(spin_system))) and binds the superoperator to no name; the port holds it in R
+relaxation_theory/dd_csa_xcorr_1.py	R	relaxation(spin_system)	as csa_csa_xcorr_1
+relaxation_theory/dd_relaxation_2.py	R_sup	relaxation(spin_system)	as csa_csa_xcorr_1; the name is R_sup, the port's, because the .m's R is the rotation matrix, an input
+relaxation_theory/scalar_relaxation_1.py	R	relaxation(spin_system)	the .m shows kfigure(); spy(relaxation(spin_system)); and binds the superoperator to no name; the port binds it to R before drawing it
+relaxation_theory/quad_relaxation_1.py	R1_sp	-Lz'*R*Lz	the .m prints num2str(-Lz'*R*Lz) and names the rate nowhere; the port holds it in R1_sp
+relaxation_theory/quad_relaxation_1.py	R2_sp	-Lp'*R*Lp	as R1_sp, for num2str(-Lp'*R*Lp)
+giant_spin/nuclear_relaxation_1.py	R_rlx	R	a rename, nothing is evaluated twice: the .m holds the averaged relaxation superoperator in R, the name the port keeps for the rotation matrix it also builds, so a key R would compare two different arrays
+relaxation_theory/t1t2_strychnine.py	[r1,r2]	relaxan(spin_system)	the .m ends in relaxan(spin_system); with no output; one more call of it, which has no cache and draws no random number, binds the two rate vectors
+giant_spin/quartet_levels.py	level_energies	sort(cell2mat(get(findobj(gca,'Type','line'),'YData')),1)	the .m ends in fieldscan_enlev(spin_system,parameters), which draws plot(B0,E,'r-') and returns nothing; the ordinates of its lines are E, one line for each level, and each column of E is sorted ascending, so the sort restores the rows whatever order findobj lists the lines in; nothing is computed twice
+giant_spin/dy_lft_single_2.py	level_energies	sort(cell2mat(get(findobj(gca,'Type','line'),'YData')),1)	as quartet_levels
+giant_spin/triple_dy_levels.py	level_energies	sort(cell2mat(get(findobj(gca,'Type','line'),'YData')),1)	as quartet_levels
+esr_sol_pulsed/soft_3_pulse_deer_2e.py	spectrum_a	get(findobj(get(findall(groot,'Type','text','String','\textbf{frequency sweep epr}'),'Parent'),'Type','line'),'YData')	deer_3p_soft_diag draws real(spectrum_a) by plot_1d under ktitle('frequency sweep epr') and returns nothing; the expression finds the title, takes the axes that hold it and reads the ordinates of their one line; nothing is computed twice
+esr_sol_pulsed/soft_3_pulse_deer_2e.py	spectrum_b	get(findobj(get(findall(groot,'Type','text','String','\textbf{first pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'first pulse'
+esr_sol_pulsed/soft_3_pulse_deer_2e.py	spectrum_c	get(findobj(get(findall(groot,'Type','text','String','\textbf{second pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'second pulse'
+esr_sol_pulsed/soft_3_pulse_deer_2e.py	spectrum_d	get(findobj(get(findall(groot,'Type','text','String','\textbf{third pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'third pulse'
+esr_sol_pulsed/soft_3_pulse_deer_2e.py	deer_echoes_1	get(findobj(groot,'Type','line','DisplayName','${\bf{u}}_1\cdot\sigma_1$'),'YData')	deer_3p_soft_diag draws real(deer_echoes) and labels its first three lines by klegend; the expression finds the line the legend named for the first component and reads its ordinates; nothing is computed twice
+esr_sol_pulsed/soft_3_pulse_deer_2e.py	deer_traces_1	get(findobj(groot,'Type','line','DisplayName','${\bf{v}}_1\cdot\sigma_1$'),'YData')	as deer_echoes_1 of soft_3_pulse_deer_2e, for the first component of deer_traces
+esr_sol_pulsed/soft_3_pulse_deer_3e.py	spectrum_a	get(findobj(get(findall(groot,'Type','text','String','\textbf{frequency sweep epr}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'frequency sweep epr'
+esr_sol_pulsed/soft_3_pulse_deer_3e.py	spectrum_b	get(findobj(get(findall(groot,'Type','text','String','\textbf{first pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'first pulse'
+esr_sol_pulsed/soft_3_pulse_deer_3e.py	spectrum_c	get(findobj(get(findall(groot,'Type','text','String','\textbf{second pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'second pulse'
+esr_sol_pulsed/soft_3_pulse_deer_3e.py	spectrum_d	get(findobj(get(findall(groot,'Type','text','String','\textbf{third pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'third pulse'
+esr_sol_pulsed/soft_3_pulse_deer_3e.py	deer_echoes_1	get(findobj(groot,'Type','line','DisplayName','${\bf{u}}_1\cdot\sigma_1$'),'YData')	as deer_echoes_1 of soft_3_pulse_deer_2e
+esr_sol_pulsed/soft_3_pulse_deer_3e.py	deer_traces_1	get(findobj(groot,'Type','line','DisplayName','${\bf{v}}_1\cdot\sigma_1$'),'YData')	as deer_echoes_1 of soft_3_pulse_deer_2e, for the first component of deer_traces
+esr_sol_pulsed/soft_4_pulse_deer_2e.py	spectrum_a	get(findobj(get(findall(groot,'Type','text','String','\textbf{first pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'first pulse'
+esr_sol_pulsed/soft_4_pulse_deer_2e.py	spectrum_b	get(findobj(get(findall(groot,'Type','text','String','\textbf{second pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'second pulse'
+esr_sol_pulsed/soft_4_pulse_deer_2e.py	spectrum_c	get(findobj(get(findall(groot,'Type','text','String','\textbf{third pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'third pulse'
+esr_sol_pulsed/soft_4_pulse_deer_2e.py	spectrum_d	get(findobj(get(findall(groot,'Type','text','String','\textbf{fourth pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'fourth pulse'
+esr_sol_pulsed/soft_4_pulse_deer_2e.py	deer_echoes_1	get(findobj(groot,'Type','line','DisplayName','${\bf{u}}_1\cdot\sigma_1$'),'YData')	as deer_echoes_1 of soft_3_pulse_deer_2e
+esr_sol_pulsed/soft_4_pulse_deer_2e.py	deer_traces_1	get(findobj(groot,'Type','line','DisplayName','${\bf{v}}_1\cdot\sigma_1$'),'YData')	as deer_echoes_1 of soft_3_pulse_deer_2e, for the first component of deer_traces
+esr_sol_pulsed/soft_4_pulse_deer_3e.py	spectrum_a	get(findobj(get(findall(groot,'Type','text','String','\textbf{first pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'first pulse'
+esr_sol_pulsed/soft_4_pulse_deer_3e.py	spectrum_b	get(findobj(get(findall(groot,'Type','text','String','\textbf{second pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'second pulse'
+esr_sol_pulsed/soft_4_pulse_deer_3e.py	spectrum_c	get(findobj(get(findall(groot,'Type','text','String','\textbf{third pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'third pulse'
+esr_sol_pulsed/soft_4_pulse_deer_3e.py	spectrum_d	get(findobj(get(findall(groot,'Type','text','String','\textbf{fourth pulse}'),'Parent'),'Type','line'),'YData')	as spectrum_a of soft_3_pulse_deer_2e, for the axes titled 'fourth pulse'
+esr_sol_pulsed/soft_4_pulse_deer_3e.py	deer_echoes_1	get(findobj(groot,'Type','line','DisplayName','${\bf{u}}_1\cdot\sigma_1$'),'YData')	as deer_echoes_1 of soft_3_pulse_deer_2e
+esr_sol_pulsed/soft_4_pulse_deer_3e.py	deer_traces_1	get(findobj(groot,'Type','line','DisplayName','${\bf{v}}_1\cdot\sigma_1$'),'YData')	as deer_echoes_1 of soft_3_pulse_deer_2e, for the first component of deer_traces

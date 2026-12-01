@@ -1,0 +1,4 @@
+# The upstream Spinach SHA the last inventory ran FROM.
+# Written when the reference was last taken from upstream.
+# 20 commit(s) taken to b4d1b550da25 by this sync.
+e1ce9d55b05d7080fc96b07ae9766ecfa099bce8

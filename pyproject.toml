@@ -1,0 +1,39 @@
+# Settings for the harness's own tooling. Nothing is built or installed from
+# this repository: the scripts run from a checkout, against the spintropy
+# package linked at src/ (README.md, "Setup").
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# The package and the MATLAB reference are other repositories' code, and the
+# two directories of MATLAB Spinach's files ship as Spinach wrote them
+extend-exclude = [
+    "src",
+    "Spinach-main-live",
+    "Spinach-main-live.partial",
+    "Validation/matlab-examples",
+    "Validation/spinach-overlay",
+    "tmp",
+    "runs",
+]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+docstring-code-line-length = 80
+
+[tool.ruff.lint]
+# The 120-column limit, syntax errors and pyflakes; F722 fires on every
+# jaxtyping shape annotation, which is not a forward reference
+select = ["E501", "E9", "F"]
+ignore = ["F722"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Each test imports the scripts it drives by file name, so tests are imported
+# by path. tests/ is on the path for `from _paths import ROOT`.
+addopts = "--import-mode=importlib"
+pythonpath = ["tests"]

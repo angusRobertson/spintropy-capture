@@ -1,0 +1,11 @@
+example	pred_key	expt_file	expt_var	drop_keys	why
+nmr_paramag/calbindin/tm_1igv_mult_fit.py	pred_pcs	src/spintropy/demodata/mat/tm_1igv_pcs.mat	expt_pcs	chi,mxyz,pred_pcs	ilpcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/calbindin/tm_1igv_point_fit.py	pred_pcs	src/spintropy/demodata/mat/tm_1igv_pcs.mat	expt_pcs	chi,mxyz,pred_pcs	ippcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s166c_mult.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s166c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ilpcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s166c_point.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s166c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ippcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s217c_mult.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s217c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ilpcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s217c_point.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s217c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ippcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s220c_mult.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s220c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ilpcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s220c_point.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s220c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ippcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s50c_mult.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s50c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ilpcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them
+nmr_paramag/carb_anh/s50c_point.py	pred_pcs	src/spintropy/demodata/mat/carb_anh/s50c_expt.mat	expt_pcs	chi,mxyz,pred_pcs	ippcs least-squares fit; chi and mxyz are the fitted parameters, pred_pcs is computed from them

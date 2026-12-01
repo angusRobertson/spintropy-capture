@@ -1,0 +1,26 @@
+# Examples whose optimisation ends on a result that is not reproducible.
+#
+# A row is a roster path (the example's path under src/spintropy/examples/).
+# It names an example whose optimiser runs on a flat optimum until it stops,
+# at or near its iteration ceiling: the figure of merit agrees between the two
+# sides to many digits, while the final waveforms do not. So the two sides'
+# figures of those waveforms differ without a defect of the port.
+#
+# How a row is measured: run the example on both sides from the same guess and
+# record each iteration's decisions and waveform. The two sides take the same
+# decisions for a number of iterations, then part, and end far apart. Run
+# Python alone again with one element of the guess one double up: it parts from
+# its own first run and ends as far from it. Evaluate the port at the other
+# side's recorded waveforms: it matches that side's figure of merit and gradient
+# to rounding, so the parting is not a mistranslation.
+#
+# Validation/corpus/verdict_notes.tsv, which the development repository keeps
+# and the capture repository does not carry, holds each row's measurements, in
+# the row of the same roster path. All three were made for cavity_fock_grape_a on
+# 2026-11-16. For cavity_fock_grape_b the parting across the two sides is
+# measured; the run with the guess one double up has not been made.
+#
+# scripts/compare_figures.py reads this list and writes a note under each
+# composite of a row's figures.
+quantum_tech/circuit_qed/cavity_fock_grape_a.py
+quantum_tech/circuit_qed/cavity_fock_grape_b.py

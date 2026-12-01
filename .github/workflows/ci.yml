@@ -1,0 +1,41 @@
+# The checks every push must pass: every shell file parses, and ruff's lint and
+# layout. The tests are not run here: they need MATLAB, the reference tree and
+# a cluster. ruff is pinned because its layout moves between releases.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: false
+
+      - name: Every shell file parses
+        run: |
+          status=0
+          while IFS= read -r file; do
+            bash -n "$file" || status=1
+          done < <(git ls-files '*.sh' '*.sbatch')
+          exit $status
+      - name: ruff check
+        run: uvx ruff@0.16.10 check --output-format=concise .
+      - name: ruff format
+        run: uvx ruff@0.16.10 format --check .

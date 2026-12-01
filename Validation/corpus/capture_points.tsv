@@ -1,0 +1,31 @@
+example	python_function	matlab_function	why
+# Where an example's capture call goes, when that is not the default. Read by
+# scripts/instrument_examples.py, by `apply` and by `verify` alike, so a copy is
+# checked against the same row it was rendered from.
+#
+# The default, on each side, is the function named after the file: in the
+# Python example the top-level def of that name, in the MATLAB copy the file's
+# first column-0 function, which is the one MATLAB runs. A row names another
+# function for either side, and - keeps that side's default.
+#
+# Use this ONLY where the example's declared result exists only inside a
+# helper, and say why. Every key the manifest declares must then be bound in
+# the named function: on the Python side a key that is not is dropped from both
+# sides, and on the MATLAB side the copy fails at run time with "Unrecognized
+# function or variable".
+#
+# Blank lines and everything after # are ignored.
+dnp_sol/steady_state/top_q_nutation_ensemble_b1_r.py	_top_field_profile_b1_r	top_field_profile_b1_r	the driver binds only the nutation frequencies nu; offsets and dnp are locals of the helper it calls once per frequency, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_con_time_ensemble_r_T1e.py	-	xix_contact_curve_ensemble_r	the Python main binds contact_times and dnp from the helper's return, but the MATLAB helper returns nothing and the MATLAB main binds neither, so the MATLAB call goes in the helper; its call for the last T1e is the one its hook keeps, the values the Python main holds after its loop
+dnp_sol/steady_state/xix_q_con_time_ensemble_r_T1n.py	_xix_contact_curve_ensemble_r	xix_contact_curve_ensemble_r	the driver binds neither contact_times nor dnp; both are locals of the helper it calls once per T1n, on both sides, where the Python call already sat, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_con_time_ensemble_r_T2e.py	_xix_contact_curve_ensemble_r	xix_contact_curve_ensemble_r	the driver binds neither contact_times nor dnp; both are locals of the helper it calls once per T2e, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_con_time_ensemble_r_T2n.py	_xix_contact_curve_ensemble_r	xix_contact_curve_ensemble_r	the driver binds neither contact_times nor dnp; both are locals of the helper it calls once per T2n, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_field_profile_ensemble_r_T1e.py	_xix_field_profile_ensemble_r	xix_field_profile_ensemble_r	the driver binds neither offsets nor dnp; both are locals of the helper it calls once per T1e, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_field_profile_ensemble_r_T1n.py	_xix_field_profile_ensemble_r	xix_field_profile_ensemble_r	the driver binds neither offsets nor dnp; both are locals of the helper it calls once per T1n, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_field_profile_ensemble_r_T2e.py	_xix_field_profile_ensemble_r	xix_field_profile_ensemble_r	the driver binds neither offsets nor dnp; both are locals of the helper it calls once per T2e, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_field_profile_ensemble_r_T2n.py	_xix_field_profile_ensemble_r	xix_field_profile_ensemble_r	the driver binds neither offsets nor dnp; both are locals of the helper it calls once per T2n, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_nutation_ensemble_b1_r.py	_xix_field_profile_b1_r	xix_field_profile_b1_r	the driver binds only the nutation frequencies nu; offsets and dnp are locals of the helper it calls once per frequency, whose argument nu is that call's frequency, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_rep_time_ensemble_r_T1e.py	-	xix_rep_time_ensemble_r	the Python main binds rep_time and dnp from the helper's return, but the MATLAB helper returns nothing and the MATLAB main binds neither, so the MATLAB call goes in the helper; its call for the last T1e is the one its hook keeps, the values the Python main holds after its loop
+dnp_sol/steady_state/xix_q_rep_time_ensemble_r_T1n.py	_xix_rep_time_ensemble_r	xix_rep_time_ensemble_r	the driver binds neither rep_time nor dnp; both are locals of the helper it calls once per T1n, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_rep_time_ensemble_r_T2e.py	_xix_rep_time_ensemble_r	xix_rep_time_ensemble_r	the driver binds neither rep_time nor dnp; both are locals of the helper it calls once per T2e, on both sides, and both hooks keep the last call's values
+dnp_sol/steady_state/xix_q_rep_time_ensemble_r_T2n.py	_xix_rep_time_ensemble_r	xix_rep_time_ensemble_r	the driver binds neither rep_time nor dnp; both are locals of the helper it calls once per T2n, on both sides, and both hooks keep the last call's values
