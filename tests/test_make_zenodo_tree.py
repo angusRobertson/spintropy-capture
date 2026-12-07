@@ -703,6 +703,38 @@ def test_a_stale_capture_refuses_a_final_build_and_a_draft_reports_it(tree: Tree
     assert mzt.verify(tree.deposit) == 3
 
 
+def test_a_rewritten_source_paired_in_the_table_is_not_stale_and_a_later_edit_is(tree: Tree) -> None:
+    built(tree.request())
+    before = entries(tree.deposit)
+
+    # The example is rewritten after its captures, and the table pairs the two texts
+    example = 'src/spintropy/examples/family/alpha.py'
+    earlier = python_source('family/alpha.py')
+    rewritten = earlier + '# a later line\n'
+    (tree.root / example).write_text(rewritten, encoding='utf-8')
+    table = tree.root / mzt.REFORMATTED
+    hashes = [hashlib.sha256(text.encode('utf-8')).hexdigest() for text in (earlier, rewritten)]
+    table.write_text(
+        'example\tcaptured_sha256\tcommitted_sha256\tdifference\n'
+        + f'family/alpha.py\t{hashes[0]}\t{hashes[1]}\ta comment\n',
+        encoding='utf-8',
+    )
+    run_git(tree.root, 'add', '--', example, mzt.REFORMATTED)
+    run_git(tree.root, 'commit', '-q', '-m', 'a rewritten source and its pair')
+    paired = dataclasses.replace(tree, commit=run_git(tree.root, 'rev-parse', 'HEAD').strip())
+    built(paired.request())
+    assert 'DRAFT' not in readme_of(tree.deposit).splitlines()[0]
+    assert mzt.REFORMATTED in readme_of(tree.deposit)
+    after = entries(tree.deposit)
+
+    # A further edit is in no pair, so the capture is stale again
+    (tree.root / example).write_text(rewritten + '# and another\n', encoding='utf-8')
+    run_git(tree.root, 'commit', '-q', '-m', 'a still later source', '--', example)
+    later = dataclasses.replace(tree, commit=run_git(tree.root, 'rev-parse', 'HEAD').strip())
+    refused(later.request(), after)
+    assert before != after
+
+
 def test_a_draft_says_so_on_its_first_line_and_a_final_deposit_does_not(tree: Tree) -> None:
     built(tree.request())
     assert 'DRAFT' not in readme_of(tree.deposit).splitlines()[0]

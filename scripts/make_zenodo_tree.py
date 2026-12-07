@@ -176,6 +176,9 @@ LEVEL_ATTRIBUTE = 'compress_level' if 'compress_level' in zipfile.ZipInfo.__slot
 # The two arms' output roots, the corpus, and the two source trees a capture records a hash of
 ARMS = {'Validation': 'the CPU arm', 'ValidationGPU': 'the GPU arm'}
 ROSTER = 'Validation/corpus/roster.txt'
+# The examples whose source was rewritten after its capture without a change to what it computes:
+# example, the sha256 its captures record, its sha256 at the export commit, and what differs
+REFORMATTED = 'Validation/corpus/reformatted_sources.tsv'
 MATLAB_COPIES = 'Validation/matlab-examples'
 PYTHON_EXAMPLES = 'src/spintropy/examples'
 
@@ -379,6 +382,8 @@ class Record:
     # Arm -> example -> verdict, and arm -> the date the table was built; None when the commit lacks the file
     verdicts: dict[str, dict[str, str] | None]
     built: dict[str, date | None]
+    # Roster path -> (the sha256 a capture may record, the sha256 at the commit), from REFORMATTED; empty without it
+    reformatted: dict[str, tuple[str, str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -709,6 +714,20 @@ def read_verdicts(text: bytes) -> dict[str, str]:
     return {fields[example]: fields[verdict] for fields in (line.split('\t') for line in lines[1:] if line)}
 
 
+def read_reformatted(text: str) -> dict[str, tuple[str, str]]:
+    """REFORMATTED's rows: each example with the two hashes of its source, at the capture and at the commit."""
+
+    pairs = {}
+    for number, line in enumerate(text.splitlines()[1:], start=2):
+        if not line.strip():
+            continue
+        fields = line.split('\t')
+        if len(fields) != 4:
+            raise SystemExit(f'{REFORMATTED}:{number} has {len(fields)} column(s), expected 4')
+        pairs[fields[0]] = (fields[1].lower(), fields[2].lower())
+    return pairs
+
+
 def read_record(request: Request) -> Record:
     """The roster, the sources' hashes and each arm's committed table, all at the commits the request names."""
 
@@ -727,6 +746,7 @@ def read_record(request: Request) -> Record:
         request.source,
         [f'{arm}/parity_comparison.{suffix}' for arm in ARMS for suffix in ('tsv', 'built')],
     )
+    reformatted = blobs(request.root, request.source, [REFORMATTED])[REFORMATTED]
     verdicts: dict[str, dict[str, str] | None] = {}
     built: dict[str, date | None] = {}
     for arm in ARMS:
@@ -739,6 +759,7 @@ def read_record(request: Request) -> Record:
         matlab_sha256={name: sha256_of_bytes(matlab_blobs[path]) for name, path in matlab_paths.items()},
         verdicts=verdicts,
         built=built,
+        reformatted={} if reformatted is None else read_reformatted(reformatted.decode('utf-8')),
     )
 
 
@@ -797,6 +818,7 @@ def consistency(
 
     cases: dict[str, list[str]] = {}
     notes: list[str] = []
+    reformatted = 0
 
     def add(title: str, case: str) -> None:
         cases.setdefault(title, []).append(case)
@@ -817,6 +839,8 @@ def consistency(
             add('captures that record no source hash', where)
         elif source is None:
             add('captures whose source is not at the export commit', where)
+        elif capture.side == 'python' and record.reformatted.get(row.py) == (recorded, source):
+            reformatted += 1
         elif recorded != source:
             add('stale captures: the source changed after the capture', f'{where}: recorded {recorded[:12]}')
         built = record.built[capture.arm]
@@ -825,6 +849,14 @@ def consistency(
             add('captures that record no capture time', where)
         elif built is not None and captured > built:
             add('captures newer than their table', f'{where}: captured {captured}, the table built {built}')
+
+    # A capture whose source REFORMATTED pairs with the commit's is the commit's code under an earlier text
+    if reformatted:
+        notes.append(
+            f'a capture of the source as it reads at the cited commit, for {reformatted} Python capture(s): each was '
+            f'taken before its example was rewritten without a change to what it computes, and {REFORMATTED} in the '
+            'harness repository pairs the source it records with the source at the commit and says what differs'
+        )
 
     # An arm whose table's date is not at the commit cannot be checked for captures newer than it
     for arm in ARMS:
